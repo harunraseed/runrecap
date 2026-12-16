@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RunRecap · Your year in running</title>
+  <meta name="claude:search" content="A year-in-running recap web app, similar to Spotify Wrapped but for runners. You drop in a Strava export zip and watch colourful full-screen story slides with your total distance, longest run, best pace, climbing, busiest month and streak, then save a share card. Dark landing page with orange-pink gradients; everything runs in the browser.">
+
+  <meta name="description" content="Turn your Strava export into a fun, shareable year-in-running recap. Free, private, and it all runs in your browser.">
+  <meta property="og:title" content="RunRecap · Your year in running">
+  <meta property="og:description" content="Drop in your Strava export and get a fun recap of your year. Free and private.">
+  <meta name="theme-color" content="#0d0b14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a18'/%3E%3Cstop offset='1' stop-color='%23ff3d8b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 44l10-24 8 16 6-10 6 18' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Landing -->
+  <main id="landing" class="landing">
+    <header class="brand">
+      <span class="logo" aria-hidden="true"></span> RunRecap
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Free · Private · No sign-up</p>
+      <h1>Your year in running, <span class="grad">wrapped up.</span></h1>
+      <p class="lead">Drop in your Strava export and get a fun, shareable recap of your year. No subscription needed.</p>
+    </section>
+
+    <label id="drop" class="drop" tabindex="0">
+      <input id="file" type="file" accept=".zip,.csv,application/zip,text/csv" hidden>
+      <span class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>
+      </span>
+      <strong>Drop your export .zip here</strong>
+      <span class="drop-sub">or tap to choose a file (activities.csv works too)</span>
+    </label>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <button id="sample" class="btn ghost" type="button">Just looking? Try it with sample data</button>
+
+    <section class="steps">
+      <h2>How to get your file</h2>
+      <ol>
+        <li><span><b>Open strava.com on a computer</b> and log in. The export is not in the phone app.</span></li>
+        <li><span>Go to <b>Settings → My Account → Download your account</b>, click <b>Get Started</b>, then <b>Request your archive</b>.</span></li>
+        <li><span><b>Check your email.</b> Strava sends you a download link, usually within a few hours.</span></li>
+        <li><span><b>Drop the .zip here.</b> No need to unzip it.</span></li>
+      </ol>
+      <a class="help" href="https://support.strava.com/hc/en-us/articles/216918437" target="_blank" rel="noopener">Strava's help page on exporting ↗</a>
+    </section>
+
+    <section class="privacy">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <p><b>Your file never leaves your device.</b> Everything is worked out right here in your browser. Nothing is uploaded or saved.</p>
+    </section>
+
+    <footer class="foot">Not affiliated with or endorsed by Strava. Strava is a trademark of Strava, Inc.</footer>
+  </main>
+
+  <!-- 2. Pick year / sport -->
+  <section id="setup" class="setup" hidden>
+    <div class="card">
+      <p class="eyebrow" id="found"></p>
+      <h2>Pick your recap</h2>
+      <div class="field"><span>Year</span><div id="years" class="chips"></div></div>
+      <div class="field"><span>Activity</span><div id="sports" class="chips"></div></div>
+      <div class="field"><span>Units</span><div id="units" class="chips"></div></div>
+      <button id="play" class="btn primary big" type="button">▶&nbsp; Play my recap</button>
+      <button id="back" class="btn link" type="button">Use a different file</button>
+    </div>
+  </section>
+
+  <!-- 3. The story -->
+  <section id="story" class="story-wrap" hidden>
+    <div class="story" id="storyEl">
+      <div class="bars" id="bars"></div>
+      <button class="close" id="close" type="button" aria-label="Close recap">✕</button>
+      <div class="slides" id="slides"></div>
+      <button class="nav prev" id="prev" type="button" aria-label="Previous slide"></button>
+      <button class="nav next" id="next" type="button" aria-label="Next slide"></button>
+    </div>
+  </section>
+
+  <script src="vendor/zip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
